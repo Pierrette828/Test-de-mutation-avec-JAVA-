@@ -1,0 +1,8 @@
+com\ecommerce\strong\StrongTestSuite$PriceCalculatorTests.class
+com\ecommerce\strong\StrongTestSuite$RemiseQuantiteTests.class
+com\ecommerce\strong\StrongTestSuite$CodePromoTests.class
+com\ecommerce\strong\StrongTestSuite$PlafondRemiseTests.class
+com\ecommerce\strong\StrongTestSuite$CartValidatorTests.class
+com\ecommerce\strong\StrongTestSuite$FideliteTests.class
+com\ecommerce\weak\WeakTestSuite.class
+com\ecommerce\strong\StrongTestSuite.class

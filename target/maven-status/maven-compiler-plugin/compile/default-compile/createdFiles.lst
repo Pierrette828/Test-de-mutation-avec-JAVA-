@@ -1,0 +1,9 @@
+com\ecommerce\model\Cart.class
+com\ecommerce\model\Customer$LoyaltyLevel.class
+com\ecommerce\model\Product.class
+com\ecommerce\engine\PriceCalculator.class
+com\ecommerce\model\PromoCode.class
+com\ecommerce\engine\CartValidator.class
+com\ecommerce\model\Customer.class
+com\ecommerce\engine\DiscountEngine.class
+com\ecommerce\model\Cart$CartItem.class

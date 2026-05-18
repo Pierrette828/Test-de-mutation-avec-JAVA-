@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.ecommerce</groupId>
+    <artifactId>ecommerce-mutation-demo</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>E-Commerce Mutation Testing Demo</name>
+    <description>Projet de demonstration des tests de mutation avec Pitest.</description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.10.0</junit.version>
+        <pitest.version>1.15.3</pitest.version>
+        <pitest.junit5.version>1.2.1</pitest.junit5.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- JUnit 5 : framework de tests unitaires -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit Platform : permet a Maven de decouvrir les tests JUnit 5 -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <version>1.10.0</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Maven Surefire : lance les tests avec mvn test -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+            <!--
+                PLUGIN PITEST : Tests de mutation
+                Commande : mvn clean test pitest:mutationCoverage
+                Rapport  : target/pit-reports/index.html
+
+                POUR LA DEMO, commenter et decommenter les param dans targetTests :
+                  Suite faible uniquement  : garder seulement WeakTestSuite
+                  Suite forte uniquement   : garder seulement StrongTestSuite
+                  Les deux suites ensemble : garder les deux
+            -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+
+                <dependencies>
+                    <!-- OBLIGATOIRE pour JUnit 5 -->
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>${pitest.junit5.version}</version>
+                    </dependency>
+                </dependencies>
+
+                <configuration>
+
+                    <!--
+                        Classes a muter : les 3 classes du moteur metier.
+                        On liste chaque classe explicitement pour eviter
+                        tout probleme de filtre avec Pitest.
+                    -->
+                    <targetClasses>
+                        <param>com.ecommerce.engine.DiscountEngine</param>
+                        <param>com.ecommerce.engine.PriceCalculator</param>
+                        <param>com.ecommerce.engine.CartValidator</param>
+                    </targetClasses>
+
+                    <!--
+                        Tests utilises pour tuer les mutants.
+                        DEMO ACTE 1 : commenter StrongTestSuite, garder seulement WeakTestSuite
+                        DEMO ACTE 3 : commenter WeakTestSuite,  garder seulement StrongTestSuite
+                        Comparer les deux rapports pour voir la progression du score.
+                    -->
+                    <targetTests>
+                        <param>com.ecommerce.weak.WeakTestSuite</param>
+                        <param>com.ecommerce.strong.StrongTestSuite</param>
+                    </targetTests>
+
+                    <!--
+                        Operateurs de mutation actives (groupe DEFAULTS).
+                        Inclut : CONDITIONALS_BOUNDARY, NEGATE_CONDITIONALS,
+                                 MATH, INCREMENTS, RETURN_VALS, VOID_METHOD_CALLS
+                    -->
+                    <mutators>
+                        <mutator>DEFAULTS</mutator>
+                    </mutators>
+
+                    <!-- Formats du rapport genere -->
+                    <outputFormats>
+                        <outputFormat>HTML</outputFormat>
+                        <outputFormat>XML</outputFormat>
+                    </outputFormats>
+
+                    <!-- Rapport toujours au meme endroit sans sous-dossier date -->
+                    <timestampedReports>false</timestampedReports>
+
+                    <!-- Parallelisme pour accelerer l'analyse -->
+                    <threads>2</threads>
+
+                    <!-- Seuil de score minimum (0 = pas de blocage du build) -->
+                    <mutationThreshold>0</mutationThreshold>
+
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
